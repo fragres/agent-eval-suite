@@ -25,7 +25,7 @@ class RunResult:
 class Runner:
     def __init__(self, agent_fn: AgentFn, judges: list[Judge] | None = None) -> None:
         self.agent_fn = agent_fn
-        self._judges: dict[str, Judge] =
+        self._judges: dict[str, Judge] = {}
         for j in (judges or [ExactMatch(), ContainsMatch(), JsonPathMatch()]):
             self._judges[j.name] = j
 
