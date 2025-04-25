@@ -1,0 +1,20 @@
+cases:
+  - id: greet-001
+    input: "Say hello"
+    expect:
+      contains: ["hello", "Hello"]
+    tags: [smoke]
+
+  - id: math-001
+    input: "What is 2+2?"
+    expect:
+      contains: ["4"]
+    tags: [math, smoke]
+
+  - id: json-001
+    input: "Return JSON: {name: Alice, age: 30}"
+    expect:
+      json_path:
+        name: "Alice"
+        age: 30
+    tags: [json]
