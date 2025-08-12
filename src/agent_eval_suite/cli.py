@@ -46,3 +46,22 @@ def run(cases_file, agent, concurrency, output, tag):
         click.echo(f"Report written to {output}")
 
     sys.exit(0 if report.failed == 0 else 1)
+
+
+
+@cli.command()
+@click.argument("baseline_run_id")
+@click.argument("current_run_id")
+@click.option("--db", default="eval_results.sqlite")
+def diff(baseline_run_id, current_run_id, db):
+    """Show cases that regressed between two runs."""
+    from .store import ResultStore
+    store = ResultStore(db)
+    regressions = store.regressions(current_run_id, baseline_run_id)
+    if not regressions:
+        click.echo("No regressions.")
+        return
+    click.echo(f"Regressions vs {baseline_run_id}:")
+    for case_id in regressions:
+        click.echo(f"  - {case_id}")
+    sys.exit(1)
