@@ -36,7 +36,10 @@ class Runner:
         t0 = time.perf_counter()
         try:
             coro = self.agent_fn(case.input)
-            response = await asyncio.wait_for(coro, timeout=case.timeout_s)
+            try:
+                response = await asyncio.wait_for(coro, timeout=case.timeout_s)
+            except asyncio.TimeoutError:
+                raise TimeoutError(f"case {case.id} exceeded {case.timeout_s}s")
         except Exception as e:
             return RunResult(
                 case_id=case.id, passed=False,
