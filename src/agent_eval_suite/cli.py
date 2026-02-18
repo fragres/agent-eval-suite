@@ -7,6 +7,7 @@ import click
 
 from .loader import load_yaml
 from .report import EvalReport
+from .runner import Runner
 
 
 @click.group()
@@ -28,7 +29,6 @@ def run(cases_file, agent, concurrency, output, tag):
     mod = importlib.import_module(mod_path)
     agent_fn = getattr(mod, fn_name)
 
-    from .runner import Runner
     cases = load_yaml(cases_file)
     if tag:
         cases = [c for c in cases if tag in c.tags]
