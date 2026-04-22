@@ -9,7 +9,7 @@ you treat agent behavior the way you treat any other software: with
 versioned test cases, deterministic replays, and a CI-friendly pass/fail
 exit code.
 
-It is intentionally small (~1500 LoC) and provider-agnostic. You bring an
+It is intentionally small (~1800 LoC) and provider-agnostic. You bring an
 async function `agent(input) -> response`; `aes` brings the harness.
 
 ### What this is
